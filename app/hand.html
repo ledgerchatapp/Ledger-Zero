@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; media-src blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer"><title>Ledger Zero · by hand</title><link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header><p class="brand"><b>Ledger Zero</b> <span>by Ledger Chat</span></p><a class="quiet" href="./index.html" data-h="room"></a></header>
+<main class="hand">
+  <h1 data-h="lead"></h1>
+  <section id="pair"><p data-h="pair"></p><p class="two"><button id="show" type="button" data-h="show"></button><button id="scan" type="button" data-h="scan"></button></p></section>
+  <section id="talk" hidden><p class="number"><span data-h="number"></span> <b id="number"></b></p>
+    <form id="write"><label for="note" data-h="write"></label><textarea id="note" rows="3" maxlength="1900"></textarea><button type="submit" data-h="seal"></button></form>
+    <p class="two"><button id="read" type="button" data-h="read"></button><button id="forget" type="button" data-h="forget"></button></p></section>
+  <figure id="code" hidden><canvas id="qr" width="840" height="840"></canvas><figcaption id="caption"></figcaption><button id="next" type="button" hidden></button></figure>
+  <figure id="camera" hidden><video id="video" playsinline muted></video><figcaption id="seen"></figcaption><button id="close" type="button" data-h="close"></button></figure>
+  <article id="got" hidden><h3 data-h="got"></h3><p id="text" class="big"></p><p id="warn" class="note"></p></article>
+  <p id="status" role="status"></p><p class="note" data-h="limits"></p>
+</main>
+<script src="./vendor/jsQR.js"></script><script type="module" src="./hand.js"></script>
+</body>
+</html>

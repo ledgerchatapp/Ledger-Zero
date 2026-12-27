@@ -1,0 +1,29 @@
+[package]
+name = "zero-hand"
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+description = "Hand-carried messages: pair once face to face with X-Wing (X25519 + ML-KEM-768), then pass sealed notes by QR"
+repository = "https://github.com/ledgerchatapp/Ledger-Zero"
+
+[lib]
+crate-type = ["rlib", "cdylib"]
+
+[dependencies]
+aes-gcm = { version = "0.11", default-features = false, features = ["aes", "alloc"] }
+ed25519-dalek = { version = "3", default-features = false, features = ["zeroize"] }
+getrandom = "0.4"
+hkdf = "0.13"
+sha2 = { version = "0.11", default-features = false }
+x-wing = { version = "0.1", features = ["getrandom", "zeroize"] }
+zeroize = { version = "1.9", default-features = false, features = ["alloc", "derive"] }
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+getrandom = { version = "0.4", features = ["wasm_js"] }
+wasm-bindgen = "0.2"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"

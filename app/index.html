@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src blob: data:; media-src blob:; worker-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer"><title>Ledger Zero</title><link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header><p class="brand"><b data-t="title"></b> <span data-t="by"></span></p><nav><a class="quiet" href="./hand.html" data-t="byhand"></a> <a class="quiet" href="./setup.html" data-t="setup"></a></nav></header>
+<main>
+  <section class="hero">
+    <button id="mic" class="zero" type="button" aria-pressed="false"><span id="mic-label"></span></button>
+    <div>
+      <h1 data-t="lead"></h1>
+      <div class="pick"><label><span data-t="spoken"></span><select id="from"></select></label><label><span data-t="into"></span><select id="to"></select></label></div>
+      <p class="ways"><label class="file"><input id="file" type="file" accept="audio/*,video/mp4,.ogg,.opus,.m4a,.mp3,.wav"><span data-t="open"></span></label></p>
+      <form id="typed"><label for="text" data-t="paste"></label><textarea id="text" rows="2"></textarea><button type="submit" data-t="check"></button></form>
+    </div>
+  </section>
+  <p id="status" role="status"></p>
+  <section id="out" hidden>
+    <div id="alarm" role="alert"><h2 id="alarm-title"></h2><ul id="alarm-why"></ul><p id="alarm-advice" data-t="advice"></p></div>
+    <article id="meaning-box"><h3 data-t="meaning"></h3><p id="meaning" class="big"></p></article>
+    <article><h3 data-t="heard"></h3><p id="heard" class="big"></p><p id="unsure" class="note" data-t="unsure" hidden></p></article>
+    <article id="act-box"><h3 data-t="act"></h3><ul id="act"></ul></article>
+    <p id="speed" class="note"></p>
+  </section>
+  <footer><p><output id="count">…</output> <span data-t="sent"></span></p><p data-t="room"></p></footer>
+</main>
+<script type="module" src="./room.js"></script>
+</body>
+</html>

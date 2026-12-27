@@ -1,0 +1,62 @@
+// The same without erasing: the thief also finds the key of the note. The tool must find the attack.
+// X-Wing is modelled as public-key encryption of a fresh secret. The codes of the pairing are guarded ([ ]) because each
+// person reads them from the other's screen. Everything else goes through the attacker.
+attacker[active]
+
+principal Ana[
+	knows public label
+	generates sk
+	pk = PUBKEY(sk)
+	generates anakey
+	anapub = PUBKEY(anakey)
+]
+Ana -> Bruno: [pk], [anapub]
+
+principal Bruno[
+	knows public label
+	generates ss
+	ct = PKE_ENC(pk, ss)
+	generates brunokey
+	brunopub = PUBKEY(brunokey)
+	broot = HASH(ss, HASH(pk, anapub, ct, brunopub))
+]
+Bruno -> Ana: [ct], [brunopub]
+
+principal Ana[
+	ssa = PKE_DEC(sk, ct)
+	root = HASH(ssa, HASH(pk, anapub, ct, brunopub))
+	id = HASH(pk, anapub, ct, brunopub)
+	next1, key1, hint1 = HKDF(root, nil, label)
+	generates m1
+	generates salt1
+	k1 = HASH(key1, salt1)
+	sig1 = SIGN(anakey, HASH(id, hint1, salt1, m1))
+	note1 = AEAD_ENC(k1, nil, CONCAT(m1, sig1), HASH(hint1, salt1))
+]
+Ana -> Bruno: hint1, salt1, note1
+
+principal Bruno[
+	bid = HASH(pk, anapub, ct, brunopub)
+	bnext1, bkey1, bhint1 = HKDF(broot, nil, label)
+	bk1 = HASH(bkey1, salt1)
+	inside1 = AEAD_DEC(bk1, nil, note1, HASH(bhint1, salt1))?
+	bm1, bsig1 = SPLIT(inside1)
+	ok1 = SIGNVERIF(anapub, HASH(bid, bhint1, salt1, bm1), bsig1)?
+]
+
+phase[1]
+
+principal Ana[
+	leaks next1
+	leaks key1
+	leaks anakey
+]
+principal Bruno[
+	leaks bnext1
+	leaks brunokey
+]
+
+queries[
+	confidentiality? m1
+	authentication? Ana -> Bruno: note1
+]

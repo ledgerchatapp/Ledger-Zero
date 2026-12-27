@@ -1,0 +1,7 @@
+node_modules/
+target/
+dist/
+*.onnx
+*.q4
+*.q8
+.DS_Store

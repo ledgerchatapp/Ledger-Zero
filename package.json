@@ -1,0 +1,20 @@
+{
+  "name": "ledger-zero",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Ledger Zero by Ledger Chat: voice, translation, scam warnings and hand-carried messages with no internet",
+  "license": "MIT OR Apache-2.0",
+  "scripts": {
+    "test": "node --test --test-reporter=spec tests/*.test.mjs"
+  },
+  "dependencies": {
+    "@browsermt/bergamot-translator": "0.4.9",
+    "jsqr": "1.4.0",
+    "onnxruntime-web": "1.31.1",
+    "qrcode-generator": "2.0.4"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
