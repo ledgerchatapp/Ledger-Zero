@@ -91,6 +91,10 @@ python3 tests/room.py dist/site russian.wav english.wav      # installs, cuts th
 - [ ] Outside review of the notes
 - [ ] Notes inside Ledger Chat, with the keys of each conversation instead of pairing
 
+## Contribute
+
+Recordings, languages and tests on real phones help most. [CONTRIBUTING.md](CONTRIBUTING.md) says how. Found a way to break it? Report it in [private](SECURITY.md).
+
 ## Licence
 
 [MIT](LICENSE-MIT) or [Apache 2.0](LICENSE-APACHE), as you prefer. The voice model is a changed version of NVIDIA Parakeet TDT 0.6B v3, CC-BY-4.0. Everything else we build on: [docs/THIRD_PARTY.md](docs/THIRD_PARTY.md).
