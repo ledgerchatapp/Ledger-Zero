@@ -5,6 +5,12 @@
   "type": "module",
   "description": "Ledger Zero by Ledger Chat: voice, translation, scam warnings and hand-carried messages with no internet",
   "license": "MIT OR Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ledgerchatapp/Ledger-Zero.git"
+  },
+  "homepage": "https://github.com/ledgerchatapp/Ledger-Zero#readme",
+  "bugs": "https://github.com/ledgerchatapp/Ledger-Zero/issues",
   "scripts": {
     "test": "node --test --test-reporter=spec tests/*.test.mjs"
   },
